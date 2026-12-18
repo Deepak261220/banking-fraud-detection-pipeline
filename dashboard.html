@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking Fraud Detection Pipeline - Dashboard</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f6f8; color: #1c2733; }
+  header { background: #123a5f; color: #ffffff; padding: 24px 32px; }
+  header h1 { margin: 0 0 6px 0; font-size: 26px; }
+  header p { margin: 0; color: #cfe0ef; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .card { background: #ffffff; border: 1px solid #d9e1e8; border-radius: 8px; padding: 16px; }
+  .card .label { font-size: 13px; color: #5b6b7a; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 28px; font-weight: bold; margin-top: 6px; }
+  .card .note { font-size: 13px; color: #5b6b7a; margin-top: 4px; }
+  .card.alert .value { color: #b3261e; }
+  section { background: #ffffff; border: 1px solid #d9e1e8; border-radius: 8px; padding: 20px; margin-top: 18px; }
+  section h2 { margin-top: 0; font-size: 19px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 280px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+  .bar-track { background: #e6edf3; border-radius: 4px; height: 18px; display: block; }
+  .bar-fill { background: #1f6fb2; border-radius: 4px; height: 18px; display: block; }
+  .cols { display: flex; align-items: flex-end; gap: 8px; height: 175px; border-bottom: 1px solid #d9e1e8; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .col-bar { width: 70%; background: #2e8b6e; border-radius: 4px 4px 0 0; min-height: 3px; }
+  .col-label { font-size: 12px; color: #5b6b7a; margin-top: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6edf3; }
+  th { color: #5b6b7a; text-transform: uppercase; font-size: 12px; }
+  footer { color: #5b6b7a; font-size: 13px; padding: 18px 24px 30px; max-width: 1100px; margin: 0 auto; }
+  @media (max-width: 700px) { .bar-row { grid-template-columns: 110px 1fr; } .bar-value { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Banking Fraud Detection Pipeline</h1>
+  <p>Gold KPI dashboard - synthetic sample data, not real banking data. Date range 2025-01-01 to 2025-12-31.</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="label">Total transactions</div><div class="value">200</div><div class="note">73 unique customers</div></div>
+    <div class="card"><div class="label">Total amount</div><div class="value">$21,469.12</div><div class="note">Avg $107.35 per transaction</div></div>
+    <div class="card alert"><div class="label">Labeled fraud</div><div class="value">1</div><div class="note">0.50% - $183.53</div></div>
+    <div class="card alert"><div class="label">Rule-flagged for review</div><div class="value">11</div><div class="note">5.50% - $6,335.97</div></div>
+    <div class="card"><div class="label">Max transaction</div><div class="value">$971.71</div><div class="note">Min $2.98</div></div>
+    <div class="card"><div class="label">Silver rows</div><div class="value">200</div><div class="note">Bronze 200 - dropped 0</div></div>
+  </div>
+
+  <section>
+    <h2>Total amount by channel</h2>
+    <div class="bar-row"><span class="bar-label">mobile</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">$6,266.16 (46 txns, 6 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">card_present</span><span class="bar-track"><span class="bar-fill" style="width:95.8%"></span></span><span class="bar-value">$6,000.77 (62 txns, 1 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">atm</span><span class="bar-track"><span class="bar-fill" style="width:86.3%"></span></span><span class="bar-value">$5,410.09 (54 txns, 2 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">online</span><span class="bar-track"><span class="bar-fill" style="width:60.5%"></span></span><span class="bar-value">$3,792.10 (38 txns, 2 flagged)</span></div>
+  </section>
+
+  <section>
+    <h2>Total amount by merchant category</h2>
+    <div class="bar-row"><span class="bar-label">electronics</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">$4,513.10 (35 txns, 2 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">dining</span><span class="bar-track"><span class="bar-fill" style="width:88.0%"></span></span><span class="bar-value">$3,971.49 (38 txns, 2 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">retail</span><span class="bar-track"><span class="bar-fill" style="width:76.3%"></span></span><span class="bar-value">$3,441.82 (23 txns, 2 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">travel</span><span class="bar-track"><span class="bar-fill" style="width:68.5%"></span></span><span class="bar-value">$3,091.48 (28 txns, 3 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">fuel</span><span class="bar-track"><span class="bar-fill" style="width:58.0%"></span></span><span class="bar-value">$2,616.05 (24 txns, 2 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">grocery</span><span class="bar-track"><span class="bar-fill" style="width:52.6%"></span></span><span class="bar-value">$2,372.78 (27 txns, 0 flagged)</span></div>
+<div class="bar-row"><span class="bar-label">utilities</span><span class="bar-track"><span class="bar-fill" style="width:32.4%"></span></span><span class="bar-value">$1,462.40 (25 txns, 0 flagged)</span></div>
+  </section>
+
+  <section>
+    <h2>Monthly total amount - 2025</h2>
+    <div class="cols">
+    <div class="col"><div class="col-bar" style="height:140px" title="2025-01: $3,148.07, 13 transactions"></div><div class="col-label">01</div></div>
+<div class="col"><div class="col-bar" style="height:74px" title="2025-02: $1,674.07, 16 transactions"></div><div class="col-label">02</div></div>
+<div class="col"><div class="col-bar" style="height:73px" title="2025-03: $1,650.95, 20 transactions"></div><div class="col-label">03</div></div>
+<div class="col"><div class="col-bar" style="height:107px" title="2025-04: $2,403.81, 18 transactions"></div><div class="col-label">04</div></div>
+<div class="col"><div class="col-bar" style="height:49px" title="2025-05: $1,102.24, 13 transactions"></div><div class="col-label">05</div></div>
+<div class="col"><div class="col-bar" style="height:53px" title="2025-06: $1,186.16, 14 transactions"></div><div class="col-label">06</div></div>
+<div class="col"><div class="col-bar" style="height:75px" title="2025-07: $1,688.77, 17 transactions"></div><div class="col-label">07</div></div>
+<div class="col"><div class="col-bar" style="height:84px" title="2025-08: $1,893.89, 19 transactions"></div><div class="col-label">08</div></div>
+<div class="col"><div class="col-bar" style="height:39px" title="2025-09: $869.91, 17 transactions"></div><div class="col-label">09</div></div>
+<div class="col"><div class="col-bar" style="height:112px" title="2025-10: $2,517.20, 17 transactions"></div><div class="col-label">10</div></div>
+<div class="col"><div class="col-bar" style="height:117px" title="2025-11: $2,627.38, 24 transactions"></div><div class="col-label">11</div></div>
+<div class="col"><div class="col-bar" style="height:31px" title="2025-12: $706.67, 12 transactions"></div><div class="col-label">12</div></div>
+    </div>
+    <p>Bars show total amount per month. Hover a bar for the exact value.</p>
+  </section>
+
+  <section>
+    <h2>Analyst review queue - rule-flagged transactions</h2>
+    <table>
+      <thead><tr><th>Transaction</th><th>Date</th><th>Channel</th><th>Amount</th><th>Category</th><th>State</th><th>Risk score</th><th>Flags</th></tr></thead>
+      <tbody>
+      <tr><td>TXN000066</td><td>2025-04-23</td><td>mobile</td><td>$609.36</td><td>travel</td><td>LA</td><td>100</td><td>high_amount_500_plus;remote_high_amount_300_plus;high_risk_category_400_plus</td></tr>
+<tr><td>TXN000016</td><td>2025-08-11</td><td>online</td><td>$515.90</td><td>travel</td><td>TX</td><td>100</td><td>high_amount_500_plus;remote_high_amount_300_plus;high_risk_category_400_plus</td></tr>
+<tr><td>TXN000153</td><td>2025-10-15</td><td>mobile</td><td>$730.71</td><td>dining</td><td>TX</td><td>80</td><td>high_amount_500_plus;remote_high_amount_300_plus</td></tr>
+<tr><td>TXN000050</td><td>2025-06-03</td><td>mobile</td><td>$548.42</td><td>dining</td><td>LA</td><td>80</td><td>high_amount_500_plus;remote_high_amount_300_plus</td></tr>
+<tr><td>TXN000133</td><td>2025-07-07</td><td>card_present</td><td>$783.92</td><td>electronics</td><td>LA</td><td>70</td><td>high_amount_500_plus;high_risk_category_400_plus</td></tr>
+<tr><td>TXN000183</td><td>2025-01-23</td><td>atm</td><td>$971.71</td><td>retail</td><td>CA</td><td>50</td><td>high_amount_500_plus</td></tr>
+<tr><td>TXN000027</td><td>2025-04-08</td><td>atm</td><td>$578.06</td><td>fuel</td><td>LA</td><td>50</td><td>high_amount_500_plus</td></tr>
+<tr><td>TXN000182</td><td>2025-03-25</td><td>online</td><td>$428.18</td><td>electronics</td><td>CA</td><td>50</td><td>remote_high_amount_300_plus;high_risk_category_400_plus</td></tr>
+<tr><td>TXN000052</td><td>2025-01-01</td><td>mobile</td><td>$481.54</td><td>retail</td><td>OK</td><td>30</td><td>remote_high_amount_300_plus</td></tr>
+<tr><td>TXN000138</td><td>2025-01-17</td><td>mobile</td><td>$386.80</td><td>fuel</td><td>LA</td><td>30</td><td>remote_high_amount_300_plus</td></tr>
+<tr><td>TXN000079</td><td>2025-02-14</td><td>mobile</td><td>$301.37</td><td>travel</td><td>OK</td><td>30</td><td>remote_high_amount_300_plus</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  Built from output/kpi_summary.json produced by src/run_pipeline.py on
+  data/sample/banking_transactions.csv. Synthetic sample data only.
+  Azure design: ADF ingestion to ADLS Gen2 Bronze, Databricks PySpark
+  Silver with data quality checks, Gold KPI Delta tables, Power BI reporting.
+</footer>
+</body>
+</html>
